@@ -45,6 +45,24 @@
     },
     "payload": {
       "type": "object"
+    },
+    "reviewer": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "description": "The person who made this human decision, recorded only when that person agreed to be named (ADR-0072). Absent means no name was recorded."
+    }
+  },
+  "if": {
+    "required": [
+      "reviewer"
+    ]
+  },
+  "then": {
+    "properties": {
+      "actor": {
+        "pattern": "^human:"
+      }
     }
   }
 }

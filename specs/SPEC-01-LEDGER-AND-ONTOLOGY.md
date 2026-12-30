@@ -131,6 +131,8 @@ Every line appended to `/ledger/*.jsonl` MUST be wrapped in `event-envelope.sche
 }
 ```
 
+- `reviewer` (optional, ADR-0072): the name of the person who made a `human:*` decision, recorded only when that person agreed to it in Studio. No other actor may carry one. The line is append-only, so a recorded name stays.
+
 ### 4.1 Source Record Invariants (`source.schema.json`)
 - Required fields: `source_id`, `tier` (1..4), `source_type`, `canonical_scheme` (`DOI`, `ISBN`, `ARXIV`, `PMID`, `URL_ARCHIVED`), `canonical_id`, `title`, `publisher`, `pub_year`, `language`, `country`, `credibility_rubric` (`doc_index_score` 0..30, `publisher_neutrality` 0..20, `methodology_quality` 0..20, `reproducibility` 0..15, `recency` 0..15), `credibility_score` (exact sum), `access_type` (`open_access`, `tdm_licensed`, `local_legal_ephemeral`, `paywalled_abstract_only`), `document_hash` (`sha256:...`), `archive_url` (mandatory if `URL_ARCHIVED`), `retraction_check` (`checked_at`, `authority`, `is_retracted`, `retraction_doi`), `status`.
 - **Copyright Invariant:** Full text is NEVER stored in `dipistan-ledger`. Only metadata, `document_hash`, and short quotes (`<= 500` chars) are persisted.

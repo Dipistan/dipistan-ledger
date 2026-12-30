@@ -193,6 +193,14 @@
       "title": "Register the remaining ~1,000 filtered Tier-1 OA candidates of the Wave-3000 engineering expansion (Quantum Computing, Energy Storage, Robotics, Semiconductors, Advanced Materials, Space Systems) held for unmapped publisher country or never attempted",
       "verification_cmd": "./bin/dipistan validate-schemas --ledger ../dipistan-ledger",
       "status": "PENDING"
+    },
+    {
+      "task_id": "GOV-016",
+      "milestone": "M8",
+      "repo": "dipistan-ledger",
+      "title": "Reviewer name on human decisions, with consent (ADR-0072)",
+      "verification_cmd": "./bin/dipistan validate-schemas --ledger ../dipistan-ledger",
+      "status": "COMPLETED"
     }
   ]
 }
